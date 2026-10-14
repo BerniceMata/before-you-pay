@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
-const script = html.slice(html.indexOf('<script type="module">'), html.indexOf("</script>"));
+const script = html.slice(html.indexOf('<script type="module">'), html.indexOf("</script>", html.indexOf('<script type="module">')));
 const css = html.slice(html.indexOf("<style>"), html.indexOf("</style>"));
 const { T, UI } = new Function("lang", script.slice(script.indexOf("const T = {"), script.indexOf("const u = () => UI[lang];")) + "; return { T, UI };")("en");
 
