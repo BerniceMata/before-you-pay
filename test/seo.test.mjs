@@ -65,7 +65,6 @@ for (const lang of ["en", "es"]) {
     assert.equal(page.author.name, "Mitchell Nicholas");
     assert.equal(page.author["@type"], "Person");
     assert.equal(page.author.description, undefined, "no medical assistant description (Mitchell 2026-10-14)");
-    assert.match(page.author.description, /2025/);
     assert.equal(g.BreadcrumbList.itemListElement[0].position, 1);
     assert.equal(g.BreadcrumbList.itemListElement.at(-1).position, g.BreadcrumbList.itemListElement.length);
     assert.ok(!/reviewedBy|"review"|aggregateRating|ratingValue|MedicalWebPage|medically reviewed|revisado médicamente/i.test(h), "no review or medical-review claims");
