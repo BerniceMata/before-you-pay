@@ -153,3 +153,17 @@ test("FAQ gained the EOB and denial questions, in both languages, each citing it
   assert.match(FAQ.en.find((f) => f.id === "denial").a, /180 days.*30 days.*60 days.*4 months.*45 days/);
   assert.deepEqual(Object.keys(STR.es).sort(), Object.keys(STR.en).sort());
 });
+
+test("the appeal countdown chip carries its own scope: most private plans only, Medicare and Medicaid use their notice (no Medicare or Medicaid numbers)", () => {
+  for (const [lang, scope, other] of [["en", /most private plans/, /Medicare or Medicaid, use the deadline on your notice/], ["es", /mayoría de los planes privados/, /Medicare o Medicaid, use la fecha límite de su aviso/]]) {
+    const c = card(ins, "appeal", lang);
+    assert.match(c.deadlineLabel, scope);
+    assert.match(c.deadlineLabel, other);
+    assert.match(c.deadlineLabel, /180/);
+    assert.ok(!/\b(60|120|90)\s*(days|días)/.test(c.deadlineLabel), "no unverified Medicare or Medicaid number");
+  }
+});
+
+test("the EOB prompt does not depend on the desktop layout (the form sits above the cards on a phone)", () => {
+  for (const l of ["en", "es"]) assert.ok(!/left|izquierda/i.test(STR[l].eob_act), l);
+});
