@@ -142,14 +142,14 @@ test("PROD-03: the follow-up date is today plus 30 days", () => {
 });
 
 test("PROD-04: rules-last-checked date is set", () => {
-  assert.equal(RULES_CHECKED, "2026-10-13");
+  assert.equal(RULES_CHECKED, "2026-10-14");
 });
 
 test("PROD-02: insured, no denial, not a surprise bill gets the EOB card with its source, in both languages", () => {
   const a = { ...base, insured: true, surprise: "no", denied: false, gfe: false };
   const en = rightsFor(a, "2026-10-13").find((x) => x.id === "eob");
   assert.equal(en.title, "Check the bill against your insurance statement (EOB)");
-  assert.equal(en.sources[0].url, "https://www.healthcare.gov/glossary/explanation-of-benefits/");
+  assert.equal(en.sources[0].url, "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms");
   assert.ok(en.why.length > 40 && en.action.length > 40);
   const es = rightsFor(a, "2026-10-13", "es").find((x) => x.id === "eob");
   assert.match(es.title, /EOB/);

@@ -21,12 +21,14 @@ export const SOURCES = {
   wa: { label: "Washington RCW 70.170.060: charity care", url: "https://law.justia.com/codes/washington/title-70/chapter-70-170/section-70-170-060" },
   co: { label: "Colorado General Assembly: HB21-1198, Health-care Billing Requirements for Indigent Patients", url: "https://leg.colorado.gov/bills/hb21-1198" },
   md: { label: "Maryland Health-General 19-214.1: free and reduced-cost care", url: "https://mgaleg.maryland.gov/2026RS/Statute_Web/ghg/19-214.1.pdf" },
-  eob: { label: "HealthCare.gov: Explanation of Benefits (EOB)", url: "https://www.healthcare.gov/glossary/explanation-of-benefits/" },
-  eob_es: { label: "HealthCare.gov: Explicación de beneficios (EOB), página en inglés", url: "https://www.healthcare.gov/glossary/explanation-of-benefits/" },
+  eob: { label: "CMS: health insurance terms, Explanation of Benefits (EOB) and balance billing", url: "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms" },
+  eob_es: { label: "CMS: términos del seguro médico, Explicación de beneficios (EOB) y facturación del saldo (página en inglés)", url: "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms" },
+  bureaus: { label: "Equifax, Experian and TransUnion: medical collections under $500 removed from credit reports (April 2023)", url: "https://newsroom.transunion.com/equifax-experian-and-transunion-remove-medical-collections-debt-under-500-from-us-credit-reports/" },
+  cfpbmed: { label: "CFPB: the federal medical debt credit reporting rule was vacated by a court on July 11, 2025", url: "https://www.consumerfinance.gov/rules-policy/final-rules/prohibition-on-creditors-and-consumer-reporting-agencies-concerning-medical-information-regulation-v/" },
 };
 
 // The date the rule text and sources were last checked against the public pages. Shown in the page footer.
-export const RULES_CHECKED = "2026-10-13";
+export const RULES_CHECKED = "2026-10-14";
 
 // Every sentence the cards use, by language. Keep the two lists in the same order so a missing key is obvious.
 export const STR = {
@@ -68,7 +70,7 @@ export const STR = {
     appeal_why: "If your plan denied the claim, you can usually file an internal appeal within 180 days of the denial notice, then request an external review if they still say no.",
     appeal_act: "Ask your plan for the denial reason in writing and the appeal form. Ask the provider for a letter of medical necessity.",
     coll_t: "In collections: dispute it in writing",
-    coll_why: "A debt collector has to send you a validation notice. If you dispute in writing within the 30-day window it gives, collection has to stop until they verify the debt. The three big credit bureaus say, as their own policy, that they don't report medical collections under $500 or ones that were paid, and your state may go further.",
+    coll_why: "A debt collector has to send you a validation notice. If you dispute in writing within the 30-day window it gives, collection has to stop until they verify the debt. The three big credit bureaus say, as their own policy and not a law, that they leave off medical collections that were paid or that started under $500, and wait a year before they list an unpaid one. A court threw out the federal rule that would have banned medical debt from credit reports in July 2025, so those bureau policies are what protects you today, and they can change.",
     coll_tx: " In Texas, ask whether the hospital gave you an itemized bill before this went to collections; it was required to.",
     coll_np: " A nonprofit hospital also has limits on collection actions while a financial assistance application is open.",
     coll_act: "Send the dispute letter to the collector (not the hospital), then pay nothing on this debt until it is verified.",
@@ -122,7 +124,7 @@ export const STR = {
     appeal_why: "Si su plan negó la reclamación, por lo general puede presentar una apelación interna dentro de los 180 días desde el aviso de negación, y luego pedir una revisión externa si siguen diciendo que no.",
     appeal_act: "Pida a su plan el motivo de la negación por escrito y el formulario de apelación. Pida al proveedor una carta de necesidad médica.",
     coll_t: "En cobranza: dispútela por escrito",
-    coll_why: "Una agencia de cobro debe enviarle un aviso de validación. Si usted disputa por escrito dentro de los 30 días que indica, la cobranza debe detenerse hasta que verifiquen la deuda. Las tres grandes agencias de crédito dicen, como política propia, que no reportan cobranzas médicas menores de $500 ni las que ya se pagaron, y su estado puede ir más lejos.",
+    coll_why: "Una agencia de cobro debe enviarle un aviso de validación. Si usted disputa por escrito dentro de los 30 días que indica, la cobranza debe detenerse hasta que verifiquen la deuda. Las tres grandes agencias de crédito dicen, como política propia y no como ley, que no incluyen las cobranzas médicas que ya se pagaron ni las que comenzaron con menos de $500, y que esperan un año antes de incluir una que no se ha pagado. En julio de 2025 un tribunal anuló la regla federal que habría prohibido la deuda médica en los informes de crédito, así que esas políticas de las agencias son lo que lo protege hoy, y pueden cambiar.",
     coll_tx: " En Texas, pregunte si el hospital le dio una factura detallada antes de mandar la cuenta a cobranza; estaba obligado a hacerlo.",
     coll_np: " Un hospital sin fines de lucro también tiene límites en las acciones de cobro mientras una solicitud de asistencia financiera está abierta.",
     coll_act: "Envíe la carta de disputa a la agencia de cobro (no al hospital) y no pague nada de esta deuda hasta que la verifiquen.",
@@ -328,7 +330,7 @@ export function rightsFor(a, today = new Date().toISOString().slice(0, 10), lang
       why: t.coll_why + (tx ? t.coll_tx : "") + (hospital && a.nonprofit !== "no" ? t.coll_np : "") + (noticeEnd && daysLeft(noticeEnd, today) < 0 ? t.coll_late : ""),
       action: t.coll_act,
       deadline: noticeEnd, deadlineLabel: t.coll_dl, urgentAt: 7,
-      sources: [SOURCES.fdcpa].concat(hospital && a.nonprofit !== "no" ? [SOURCES.eca] : []),
+      sources: [SOURCES.fdcpa, SOURCES.bureaus, SOURCES.cfpbmed].concat(hospital && a.nonprofit !== "no" ? [SOURCES.eca] : []),
     });
   }
 
