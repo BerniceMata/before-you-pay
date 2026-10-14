@@ -10,9 +10,9 @@ const card = (a, id, lang = "en") => rightsFor(a, "2026-10-14", lang).find((x) =
 test("credit-report wording: bureau policy, not law; paid and under $500 left off; one-year wait; the federal rule was vacated; no unverified state clause", () => {
   for (const lang of ["en", "es"]) {
     const c = card(base, "collections", lang);
-    assert.match(c.why, lang === "en" ? /their own policy and not a law/ : /como política propia y no como ley/);
+    assert.match(c.why, lang === "en" ? /a policy of their own, not a law/ : /tienen una política propia, no una ley/);
     assert.match(c.why, lang === "en" ? /paid or that started under \$500/ : /ya se pagaron.*menos de \$500/);
-    assert.match(c.why, lang === "en" ? /wait a year/ : /esperan un año/);
+    assert.match(c.why, lang === "en" ? /wait a year/ : /Esperan un año/);
     assert.match(c.why, /2025/);
     assert.ok(!/state may go further|su estado puede ir más lejos/.test(c.why));
     const urls = c.sources.map((s) => s.url);

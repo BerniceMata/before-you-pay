@@ -14,7 +14,7 @@ test("SITE-03: collections card counts 30 days from the collector's first notice
   assert.equal(r.daysLeft, 18);
   assert.ok(!r.soft);
   assert.match(r.deadlineLabel, /collector's first notice/);
-  assert.match(r.action, /collector \(not the hospital\)/);
+  assert.match(r.action, /collector, not the hospital/);
 });
 
 test("SITE-03: collections countdown is red at 7 days or less, not before", () => {
