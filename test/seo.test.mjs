@@ -36,7 +36,7 @@ for (const lang of ["en", "es"]) {
 
   test(`${lang}: hreflang en, es and x-default are reciprocal and absolute`, () => {
     const alts = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]);
-    assert.deepEqual(alts, [["en", "https://mitchloveswords.com/bill"], ["es", "https://mitchloveswords.com/bill/es"], ["x-default", "https://mitchloveswords.com/bill"]]);
+    assert.deepEqual(alts, [["en", "https://mitchloveswords.com/bill"], ["es", "https://mitchloveswords.com/bill/es/"], ["x-default", "https://mitchloveswords.com/bill"]]);
   });
 
   test(`${lang}: Open Graph and Twitter tags, image is absolute`, () => {
@@ -169,7 +169,7 @@ test("the language switch can go back to English on the Spanish page (every Span
 });
 
 test("the English and Spanish pages link to each other in the body, and the byline matches the schema", () => {
-  assert.ok(en.includes('<a href="/bill/es" hreflang="es" lang="es">'));
+  assert.ok(en.includes('<a href="/bill/es/" hreflang="es" lang="es">'));
   assert.ok(es.includes('<a href="/bill" hreflang="en" lang="en">'));
   assert.ok(en.includes("Built by Mitchell Nicholas, a former medical assistant (2021 to 2025)."));
   assert.ok(es.includes("Creado por Mitchell Nicholas, ex asistente médico (2021 a 2025)."));

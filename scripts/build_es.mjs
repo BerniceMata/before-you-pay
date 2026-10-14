@@ -28,10 +28,10 @@ export const SEO = {
     locale: "en_US", webpageName: "Before You Pay: medical bill rights checker",
     authorDescription: "former medical assistant (2021 to 2025)",
     crumbs: ["Mitchell Nicholas", "Before You Pay"],
-    altLink: { href: "/bill/es", hreflang: "es", text: "Versión en español" },
+    altLink: { href: "/bill/es/", hreflang: "es", text: "Versión en español" },
   },
   es: {
-    url: `${SITE}/bill/es`,
+    url: `${SITE}/bill/es/`,
     title: "Cómo reclamar una factura médica | Before You Pay",
     description: "Gratis: vea qué derechos le aplican en su factura médica o de hospital, cómo pedir ayuda financiera y la factura detallada, y obtenga la carta.",
     ogTitle: "Antes de pagar una factura médica, conozca sus derechos",
@@ -52,7 +52,7 @@ const ld = (o) => JSON.stringify(o, null, 2).replace(/</g, "\\u003c");
 export function jsonLd(lang) {
   const s = SEO[lang];
   const person = { "@type": "Person", name: "Mitchell Nicholas", description: s.authorDescription };
-  const crumbUrls = [`${SITE}/`, `${SITE}/bill`, `${SITE}/bill/es`];
+  const crumbUrls = [`${SITE}/`, `${SITE}/bill`, `${SITE}/bill/es/`];
   return {
     "@context": "https://schema.org",
     "@graph": [
