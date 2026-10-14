@@ -357,3 +357,93 @@ export function checkLines(lines, lang = "en") {
   });
   return { total, findings };
 }
+
+// ---- "Questions people ask": the crawlable FAQ under the tool -------------------------------------------------------
+// Every answer restates what the cards above already say and cites a source from SOURCES. No new legal claims.
+// scripts/build_es.mjs writes faqHtml(lang) into web/index.html and web/es/index.html so search engines see it without
+// running the page, and the page calls faqHtml(lang) again when the language switch is used. Keep EN and ES in the same order.
+export const FAQ_TEXT = {
+  en: {
+    title: "Questions people ask",
+    source: "Source:",
+    prices: "What do hospitals near you charge? See what DFW hospitals post as the cash price for common services.",
+    pricesLink: "DFW hospital cash prices",
+    note: "Self-help information, not legal advice. Rules last checked",
+  },
+  es: {
+    title: "Preguntas frecuentes",
+    source: "Fuente:",
+    prices: "¿Cuánto cobran los hospitales cerca de usted? Vea el precio de contado que los hospitales de DFW publican para servicios comunes.",
+    pricesLink: "Precios de contado de hospitales de DFW (en inglés)",
+    note: "Información de autoayuda, no asesoría legal. Reglas revisadas por última vez el",
+  },
+};
+export const PRICES_URL = "https://mitchloveswords.com/prices";
+
+export const FAQ = {
+  en: [
+    { id: "dispute", src: ["hipaa", "eob"],
+      q: "How do I dispute a medical bill?",
+      a: "Start by getting the itemized bill, which lists every service, its billing code and its charge, and put it next to your insurance Explanation of Benefits (EOB) if you have one. The provider's bill should not ask for more than the EOB says you owe. Then check every line against what actually happened, and send the provider a letter that lists each charge you dispute and asks for a corrected bill. The tool above writes that letter from your answers." },
+    { id: "assist", src: ["fap", "eca"],
+      q: "Can I negotiate a hospital bill or get financial assistance?",
+      a: "Start by asking for financial assistance. Most US hospitals are nonprofits, and a nonprofit hospital must have a written financial assistance policy. If you qualify, it cannot charge you more than it generally bills insured patients. Each hospital sets its own eligibility, which is often wider than people expect, so apply even if you have insurance or think you earn too much. Ask for the application and the plain-language summary, and ask the hospital to hold collections while you apply. The federal window is 240 days from the first bill; apply anyway if it has passed. You can also ask for the hospital's posted cash price for the biggest items on your bill." },
+    { id: "texas-assist", src: ["fap", "kff"],
+      q: "How do I get hospital financial assistance in Texas?",
+      a: "Ask the billing office for the financial assistance application and the plain-language summary. This tool tracks state charity-care laws for California, New York, Washington, Colorado and Maryland, and Texas is not one of them, so for a Texas hospital it applies the federal rule for nonprofit hospitals: a written financial assistance policy and, if you qualify, no higher charge than insured patients are generally billed. Most public hospitals run their own financial assistance program. A for-profit hospital has no federal duty to offer charity care, but many have a discount or hardship program, and it costs nothing to ask." },
+    { id: "itemized", src: ["hipaa"],
+      q: "How do I ask for an itemized bill?",
+      a: "Send a written request for the itemized bill, with every service, code and charge, and a copy of your billing records. You have a federal right to your billing records under HIPAA, and providers generally have 30 days to respond. Send it by certified mail or through the provider's portal, and keep a copy. The tool above writes the request letter." },
+    { id: "texas-itemized", src: ["tx185"],
+      q: "Does Texas require an itemized bill before collections (SB 490)?",
+      a: "Under Texas Health and Safety Code 185.002 (Texas SB 490), a hospital must send an itemized bill before it can send you to collections, and possibly doctors' offices too. If an account has already gone to collections, ask whether the hospital gave you an itemized bill first; it was required to." },
+    { id: "gfe", src: ["gfe", "portal"],
+      q: "How do I dispute a bill that is higher than my Good Faith Estimate?",
+      a: "If you were uninsured or paid yourself, got a written estimate at least 3 business days before care, and one provider's bill is at least $400 more than that same provider's estimate, you can use the federal dispute process. It costs $25, refunded off the bill if you win. File in the CMS dispute portal within 120 days of the bill date, and tell the provider in writing that you are disputing. While the dispute is pending, the provider cannot send the bill to collections, threaten to, charge late fees, or retaliate." },
+    { id: "surprise", src: ["rights"],
+      q: "What is a surprise medical bill, and what protects me?",
+      a: "With insurance, the No Surprises Act protects you from balance bills for emergency care, for out-of-network doctors at an in-network hospital, and for air ambulances. You should owe only your normal in-network cost-sharing. Compare the bill to your Explanation of Benefits. If they are billing you above your in-network cost-sharing, send the letter and file a complaint with CMS or call 1-800-985-3059." },
+    { id: "collections", src: ["fdcpa"],
+      q: "A debt collector is contacting me about a medical bill. What do I do?",
+      a: "A debt collector has to send you a validation notice. If you dispute in writing within the 30 days it gives, counted from the collector's first notice and not from the hospital's bill, collection has to stop until they verify the debt. Send the dispute letter to the collector, not the hospital, and pay nothing on the debt until it is verified." },
+  ],
+  es: [
+    { id: "dispute", src: ["hipaa", "eob_es"],
+      q: "¿Cómo reclamo o disputo una factura médica?",
+      a: "Empiece por pedir la factura detallada, que enumera cada servicio, su código de facturación y su cargo, y póngala junto a la Explicación de beneficios (EOB) de su seguro si la tiene. La factura del proveedor no debe pedirle más de lo que dice la EOB que usted debe. Luego revise cada línea contra lo que realmente ocurrió y envíe al proveedor una carta que liste cada cargo que disputa y pida una factura corregida. La herramienta de arriba escribe esa carta con sus respuestas. La carta va en inglés porque se envía a la oficina de facturación, con una nota en español que explica qué dice." },
+    { id: "assist", src: ["fap", "eca"],
+      q: "¿Puedo negociar una factura de hospital o pedir ayuda financiera?",
+      a: "Empiece por pedir asistencia financiera. La mayoría de los hospitales en EE. UU. son sin fines de lucro, y un hospital sin fines de lucro debe tener una política escrita de asistencia financiera. Si usted califica, no puede cobrarle más de lo que normalmente cobra a los pacientes con seguro. Cada hospital fija sus requisitos, que suelen ser más amplios de lo que la gente cree, así que solicítela aunque tenga seguro o crea que gana demasiado. Pida la solicitud y el resumen en lenguaje sencillo, y pida que detengan la cobranza mientras la revisan. El plazo federal es de 240 días desde la primera factura; solicítela de todos modos si ya pasó. También puede pedir el precio de contado publicado por el hospital para los artículos más grandes de su factura." },
+    { id: "texas-assist", src: ["fap", "kff"],
+      q: "¿Cómo obtengo ayuda financiera de un hospital en Texas?",
+      a: "Pida en la oficina de facturación la solicitud de asistencia financiera y el resumen en lenguaje sencillo. Esta herramienta sigue las leyes estatales de atención de caridad de California, Nueva York, Washington, Colorado y Maryland, y Texas no es una de ellas, así que para un hospital de Texas aplica la regla federal para hospitales sin fines de lucro: una política escrita de asistencia financiera y, si usted califica, ningún cobro mayor al que normalmente se cobra a los pacientes con seguro. La mayoría de los hospitales públicos tienen su propio programa de asistencia financiera. Un hospital con fines de lucro no tiene obligación federal de ofrecer atención de caridad, pero muchos tienen un programa de descuento o de dificultad económica, y preguntar no cuesta nada." },
+    { id: "itemized", src: ["hipaa"],
+      q: "¿Cómo pido la factura detallada?",
+      a: "Envíe una solicitud por escrito de la factura detallada, con cada servicio, código y cargo, y una copia de sus registros de facturación. Usted tiene el derecho federal de acceder a sus registros de facturación bajo HIPAA, y por lo general los proveedores tienen 30 días para responder. Envíela por correo certificado o por el portal del proveedor, y guarde una copia. La herramienta de arriba escribe la carta de solicitud." },
+    { id: "texas-itemized", src: ["tx185"],
+      q: "¿Texas exige una factura detallada antes de la cobranza (SB 490)?",
+      a: "Según el Código de Salud y Seguridad de Texas, sección 185.002 (Texas SB 490), un hospital debe enviarle una factura detallada antes de mandar su cuenta a cobranza, y posiblemente los consultorios médicos también. Si su cuenta ya pasó a cobranza, pregunte si el hospital le dio primero una factura detallada; estaba obligado a hacerlo." },
+    { id: "gfe", src: ["gfe", "portal"],
+      q: "¿Cómo disputo una factura mayor que mi estimación de buena fe?",
+      a: "Si no tenía seguro o pagó por su cuenta, recibió una estimación por escrito al menos 3 días hábiles antes de la atención, y la factura de un proveedor es al menos $400 mayor que la estimación de ese mismo proveedor, puede usar el proceso federal de disputa. Cuesta $25, que se descuentan de la factura si usted gana. Presente la disputa en el portal de CMS dentro de los 120 días desde la fecha de la factura, y avise al proveedor por escrito que está disputando. Mientras la disputa está pendiente, el proveedor no puede mandar la factura a cobranza, amenazar con hacerlo, cobrar recargos por mora ni tomar represalias." },
+    { id: "surprise", src: ["rights_es"],
+      q: "¿Qué es una factura médica sorpresa y qué me protege?",
+      a: "Con seguro, la Ley Sin Sorpresas lo protege de facturas por saldo en atención de emergencia, por médicos fuera de la red en un hospital dentro de la red, y por ambulancia aérea. Solo debería pagar su costo compartido normal dentro de la red. Compare la factura con su Explicación de beneficios. Si le cobran más que su costo compartido dentro de la red, envíe la carta y presente una queja ante CMS o llame al 1-800-985-3059." },
+    { id: "collections", src: ["fdcpa"],
+      q: "Una agencia de cobro me contactó por una factura médica. ¿Qué hago?",
+      a: "Una agencia de cobro debe enviarle un aviso de validación. Si usted disputa por escrito dentro de los 30 días que indica, contados desde el primer aviso de la agencia y no desde la factura del hospital, la cobranza debe detenerse hasta que verifiquen la deuda. Envíe la carta de disputa a la agencia de cobro, no al hospital, y no pague nada de esta deuda hasta que la verifiquen." },
+  ],
+};
+
+const escH = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/** The inner HTML of <section id="faq">: plain headings and paragraphs, so it reads without the page's script. */
+export function faqHtml(lang = "en") {
+  const L = lang === "es" ? "es" : "en";
+  const x = FAQ_TEXT[L];
+  const items = FAQ[L].map((f) => {
+    const links = f.src.map((k) => `<a href="${escH(SOURCES[k].url)}" target="_blank" rel="noopener" lang="${k.endsWith("_es") ? "es" : "en"}">${escH(SOURCES[k].label)}</a>`).join("; ");
+    return `<h3 id="faq-${f.id}">${escH(f.q)}</h3><p>${escH(f.a)}</p><p class="src">${x.source} ${links}</p>`;
+  }).join("\n");
+  return `<h2>${escH(x.title)}</h2>\n${items}\n<p class="fine">${escH(x.prices)} <a href="${PRICES_URL}">${escH(x.pricesLink)}</a></p>\n<p class="fine">${escH(x.note)} ${RULES_CHECKED}.</p>`;
+}

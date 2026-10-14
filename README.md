@@ -27,9 +27,19 @@ English and Spanish (`/bill/es` or the toggle; Spanish terms follow CMS's own Sp
 
 ## Run
 ```
-node --test          # 45 tests, no network
+node --test          # 66 tests, no network
 python -m http.server --directory web 8000
 ```
+
+## Search pages
+`web/index.html` carries the head tags, structured data and a crawlable "Questions people ask" section (the questions live in `FAQ` in `web/rules.js`, each answer links its source). `web/es/index.html` is the static Spanish page and is generated: after changing the English page, the Spanish tables (`T`, `UI.es`), `FAQ` or the SEO text in `scripts/build_es.mjs`, run
+
+```
+node scripts/build_es.mjs          # --check to verify without writing
+python scripts/make_og.py          # only if the share image changes (web/og-bill.png, 1200x630)
+```
+
+The Spanish page uses absolute `/bill/...` paths for its scripts and hospital files, so it expects the site to be served under `/bill/` (the live site does). The tests fail if either page is stale.
 
 ## Not legal advice
 Self-help information only. State rules change; check the cited source, and talk to a patient advocate or an attorney for a large or complex bill. Never paste CPT code descriptions into this tool's output: they are licensed by the AMA.
