@@ -91,8 +91,8 @@ for (const lang of ["en", "es"]) {
   });
 }
 
-test("FAQ: 6 to 8 items, English and Spanish match one to one, every source exists", () => {
-  assert.ok(FAQ.en.length >= 6 && FAQ.en.length <= 8, "count " + FAQ.en.length);
+test("FAQ: 6 to 10 items, English and Spanish match one to one, every source exists", () => {
+  assert.ok(FAQ.en.length >= 6 && FAQ.en.length <= 10, "count " + FAQ.en.length);
   assert.deepEqual(FAQ.es.map((f) => f.id), FAQ.en.map((f) => f.id));
   assert.deepEqual(Object.keys(FAQ_TEXT.es), Object.keys(FAQ_TEXT.en));
   for (let i = 0; i < FAQ.en.length; i++) {

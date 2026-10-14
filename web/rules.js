@@ -23,6 +23,9 @@ export const SOURCES = {
   md: { label: "Maryland Health-General 19-214.1: free and reduced-cost care", url: "https://mgaleg.maryland.gov/2026RS/Statute_Web/ghg/19-214.1.pdf" },
   eob: { label: "CMS: health insurance terms, Explanation of Benefits (EOB) and balance billing", url: "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms" },
   eob_es: { label: "CMS: términos del seguro médico, Explicación de beneficios (EOB) y facturación del saldo (página en inglés)", url: "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms" },
+  external: { label: "HealthCare.gov: external review of a health plan decision", url: "https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" },
+  eobsample: { label: "CMS: Reading your Explanation of Benefits, with a sample EOB (May 2022)", url: "https://www.cms.gov/files/document/11819-sample-explanation-benefits-508.pdf" },
+  eobsample_es: { label: "CMS: cómo leer su Explicación de beneficios, con un ejemplo (página en inglés, mayo de 2022)", url: "https://www.cms.gov/files/document/11819-sample-explanation-benefits-508.pdf" },
   bureaus: { label: "Equifax, Experian and TransUnion: medical collections under $500 removed from credit reports (April 2023)", url: "https://newsroom.transunion.com/equifax-experian-and-transunion-remove-medical-collections-debt-under-500-from-us-credit-reports/" },
   cfpbmed: { label: "CFPB: the federal medical debt credit reporting rule was vacated by a court on July 11, 2025", url: "https://www.consumerfinance.gov/rules-policy/final-rules/prohibition-on-creditors-and-consumer-reporting-agencies-concerning-medical-information-regulation-v/" },
 };
@@ -67,8 +70,10 @@ export const STR = {
     nsa_why: "With insurance, the No Surprises Act protects you from balance bills for emergency care, for out-of-network doctors at an in-network hospital, and for air ambulances. You should owe only your normal in-network cost-sharing.",
     nsa_act: "Compare the bill to your Explanation of Benefits. If they are billing you above your in-network cost-sharing, send the letter and file a complaint with CMS or call 1-800-985-3059.",
     appeal_t: "Appeal the insurance denial",
-    appeal_why: "If your plan denied the claim, you can usually file an internal appeal within 180 days of the denial notice, then request an external review if they still say no.",
-    appeal_act: "Ask your plan for the denial reason in writing and the appeal form. Ask the provider for a letter of medical necessity.",
+    appeal_why: "If your plan said no to a claim, you can ask the plan to look again. This is called an internal appeal. You have 180 days from the day you got the denial notice. The plan has 30 days to answer if the care has not happened yet, and 60 days if you already got the care. If the plan still says no, you can ask for an external review. An outside reviewer decides, and the plan must accept that decision. The plan's final answer must tell you how to ask.",
+    appeal_other: " This is for most private health plans. Medicare and Medicaid have their own appeal steps and deadlines, so follow the notice you got.",
+    appeal_act: "Ask your plan for the reason for the denial in writing, and for the appeal form. Send the appeal letter and keep a copy. Ask the provider for a letter of medical necessity. Tell the provider's billing office you are appealing, and ask them to hold the bill. A Consumer Assistance Program in your state can file an appeal for you.",
+    appeal_dl: "Deadline to file the internal appeal (180 days from the day you got the denial notice)",
     coll_t: "In collections: dispute it in writing",
     coll_why: "A debt collector has to send you a validation notice. You can dispute the debt in writing within the 30 days the notice gives. If you do, collection has to stop until the collector checks the debt. The three big credit bureaus have a policy of their own, not a law. They leave off medical collections that were paid or that started under $500. They wait a year before they list an unpaid one. A court threw out the federal rule that would have banned medical debt from credit reports in July 2025. So those bureau policies protect you today, and they can change.",
     coll_tx: " In Texas, ask whether the hospital gave you an itemized bill before this went to collections; it was required to.",
@@ -77,8 +82,14 @@ export const STR = {
     coll_dl: "Dispute deadline (30 days from the collector's first notice)",
     coll_late: " The 30 days from the collector's first notice have passed. You can still dispute in writing, but the collector is no longer required to pause collection while it checks.",
     eob_t: "Check the bill against your insurance statement (EOB)",
-    eob_why: "After each claim your insurer sends an Explanation of Benefits. It is not a bill. It shows what the provider charged, what your plan allowed and paid, and what you owe. The provider's bill should not ask for more than the EOB says you owe.",
-    eob_act: "Put the bill next to the EOB. If the bill is higher, or the EOB has not arrived yet, call the billing office and your plan before you pay, and ask for a corrected bill.",
+    eob_why: "An EOB is not a bill. It is a statement from your plan that shows what the provider charged, the allowed amount (the most your plan counts for that service), what the plan paid, and what you owe. Look for the column called What You Owe. Names can differ by plan, and that amount may not subtract what you already paid. A provider in your plan's network may not bill you the difference between its charge and the allowed amount for covered services.",
+    eob_act: "Put the bill next to the EOB. Type the amount your EOB says you owe in the box on the left, and we will compare it with the bill. If the EOB has not come yet, ask your plan for it before you pay.",
+    eob_more_t: (d) => `Your bill is $${d} more than your EOB says you owe`,
+    eob_more_why: "A bill can be higher for two reasons. It may add an earlier balance. Or the provider may be out of your plan's network. A provider in your plan's network may not bill you the difference between its charge and the allowed amount for covered services.",
+    eob_more_act: "Call the billing office and ask why the bill is higher than the EOB. If the provider is in your plan's network, ask for a corrected bill. If it is not, ask your plan if the No Surprises Act applies. The letter asks for a corrected bill. Ask before you pay the extra amount.",
+    eob_ok_t: "Your bill is not higher than your EOB says you owe",
+    eob_ok_why: "The bill does not ask for more than the What You Owe amount on your EOB. If you already paid part of it, the bill can be lower.",
+    eob_ok_act: "Still check each line against what happened before you pay. Use the line checker below.",
     dup: (n) => `Same item, date and amount as line ${n}. Ask whether you received it twice.`,
     dup_ask: (n) => `this charge is identical to line ${n} (same item, date and amount). Please confirm whether it was billed twice and remove it if so.`,
     qty: (q) => `Quantity ${q}. Some items are correctly billed in multiples; ask what each unit was and whether you received that many.`,
@@ -121,8 +132,10 @@ export const STR = {
     nsa_why: "Con seguro, la Ley Sin Sorpresas lo protege de facturas por saldo en atención de emergencia, por médicos fuera de la red en un hospital dentro de la red, y por ambulancia aérea. Solo debería pagar su costo compartido normal dentro de la red.",
     nsa_act: "Compare la factura con su Explicación de beneficios (EOB). Si le cobran más que su costo compartido dentro de la red, envíe la carta y presente una queja ante CMS o llame al 1-800-985-3059.",
     appeal_t: "Apele la negación del seguro",
-    appeal_why: "Si su plan negó la reclamación, por lo general puede presentar una apelación interna dentro de los 180 días desde el aviso de negación, y luego pedir una revisión externa si siguen diciendo que no.",
-    appeal_act: "Pida a su plan el motivo de la negación por escrito y el formulario de apelación. Pida al proveedor una carta de necesidad médica.",
+    appeal_why: "Si su plan dijo que no a una reclamación, puede pedirle al plan que la revise otra vez. Esto se llama apelación interna. Tiene 180 días desde el día en que recibió el aviso de negación. El plan tiene 30 días para responder si la atención todavía no ocurrió, y 60 días si ya la recibió. Si el plan sigue diciendo que no, puede pedir una revisión externa. Un revisor independiente decide, y el plan debe aceptar esa decisión. La respuesta final del plan debe explicarle cómo pedirla.",
+    appeal_other: " Esto aplica a la mayoría de los planes de salud privados. Medicare y Medicaid tienen sus propios pasos y plazos de apelación, así que siga el aviso que recibió.",
+    appeal_act: "Pida a su plan el motivo de la negación por escrito y el formulario de apelación. Envíe la carta de apelación y guarde una copia. Pida al proveedor una carta de necesidad médica. Avise a la oficina de facturación del proveedor que está apelando y pida que detengan la factura. Un Programa de Asistencia al Consumidor de su estado puede presentar la apelación por usted.",
+    appeal_dl: "Fecha límite para presentar la apelación interna (180 días desde el día en que recibió el aviso de negación)",
     coll_t: "En cobranza: dispútela por escrito",
     coll_why: "Una agencia de cobro debe enviarle un aviso de validación. Usted puede disputar la deuda por escrito dentro de los 30 días que indica el aviso. Si lo hace, la cobranza debe detenerse hasta que la agencia verifique la deuda. Las tres grandes agencias de crédito tienen una política propia, no una ley. No incluyen las cobranzas médicas que ya se pagaron ni las que comenzaron con menos de $500. Esperan un año antes de incluir una que no se ha pagado. En julio de 2025 un tribunal anuló la regla federal que habría prohibido la deuda médica en los informes de crédito. Así que esas políticas protegen hoy, y pueden cambiar.",
     coll_tx: " En Texas, pregunte si el hospital le dio una factura detallada antes de mandar la cuenta a cobranza; estaba obligado a hacerlo.",
@@ -131,8 +144,14 @@ export const STR = {
     coll_dl: "Fecha límite para disputar (30 días desde el primer aviso de la agencia de cobro)",
     coll_late: " Ya pasaron los 30 días desde el primer aviso de la agencia de cobro. Aún puede disputar por escrito, pero la agencia ya no está obligada a detener el cobro mientras verifica.",
     eob_t: "Compare la factura con su estado de cuenta del seguro (EOB)",
-    eob_why: "Después de cada reclamación, su aseguradora le envía una Explicación de beneficios (EOB). No es una factura. Muestra lo que cobró el proveedor, lo que su plan permitió y pagó, y lo que usted debe. La factura del proveedor no debe pedirle más de lo que dice la EOB.",
-    eob_act: "Ponga la factura junto a la EOB. Si la factura es mayor, o la EOB aún no llega, llame a la oficina de facturación y a su plan antes de pagar, y pida una factura corregida.",
+    eob_why: "Una EOB no es una factura. Es un estado de cuenta de su plan que muestra lo que cobró el proveedor, el monto permitido (lo máximo que su plan reconoce por ese servicio), lo que pagó el plan y lo que usted debe. Busque la columna que dice Lo que usted debe (What You Owe, en inglés). Los nombres pueden cambiar según el plan, y ese monto puede no restar lo que usted ya pagó. Un proveedor de la red de su plan no puede cobrarle la diferencia entre su cargo y el monto permitido por servicios cubiertos.",
+    eob_act: "Ponga la factura junto a la EOB. Escriba en el cuadro de la izquierda el monto que su EOB dice que usted debe, y lo compararemos con la factura. Si la EOB aún no llega, pídala a su plan antes de pagar.",
+    eob_more_t: (d) => `Su factura es $${d} mayor que lo que su EOB dice que usted debe`,
+    eob_more_why: "Una factura puede ser mayor por dos razones. Puede sumar un saldo anterior. O el proveedor puede estar fuera de la red de su plan. Un proveedor de la red de su plan no puede cobrarle la diferencia entre su cargo y el monto permitido por servicios cubiertos.",
+    eob_more_act: "Llame a la oficina de facturación y pregunte por qué la factura es mayor que la EOB. Si el proveedor está en la red de su plan, pida una factura corregida. Si no lo está, pregunte a su plan si aplica la Ley Sin Sorpresas. La carta pide una factura corregida. Pregunte antes de pagar el monto de más.",
+    eob_ok_t: "Su factura no es mayor que lo que su EOB dice que usted debe",
+    eob_ok_why: "La factura no pide más que el monto de Lo que usted debe en su EOB. Si ya pagó una parte, la factura puede ser menor.",
+    eob_ok_act: "Aun así revise cada línea contra lo que ocurrió antes de pagar. Use el revisor de líneas más abajo.",
     dup: (n) => `Mismo artículo, fecha y monto que la línea ${n}. Pregunte si lo recibió dos veces.`,
     dup_ask: (n) => `this charge is identical to line ${n} (same item, date and amount). Please confirm whether it was billed twice and remove it if so.`,
     qty: (q) => `Cantidad ${q}. Algunos artículos se cobran correctamente en múltiplos; pregunte qué fue cada unidad y si recibió esa cantidad.`,
@@ -251,7 +270,7 @@ export function normalizeLineDate(s) {
 /**
  * a = { state, setting: "hospital"|"er"|"doctor"|"other", insured: bool, amount: number, billDate: "YYYY-MM-DD"|"",
  *       itemized: bool, nonprofit: "yes"|"no"|"government"|"unsure", gfe: bool, gfeAmount: number, gfeEarly: bool,
- *       surprise: "yes"|"no"|"unsure", denied: bool, collections: bool, collectorNotice: "YYYY-MM-DD"|"" (collector's first notice) }
+ *       surprise: "yes"|"no"|"unsure", denied: bool, denialDate: "YYYY-MM-DD"|"" (day the denial notice arrived), eobOwe: number (what the EOB says you owe), collections: bool, collectorNotice: "YYYY-MM-DD"|"" (collector's first notice) }
  * returns rights sorted: open hard deadlines soonest first, then the rest. `soft` deadlines are federal floors that
  * never bar applying, so the UI must not print "missed" for them.
  */
@@ -317,7 +336,12 @@ export function rightsFor(a, today = new Date().toISOString().slice(0, 10), lang
   }
 
   if (a.insured && a.denied) {
-    out.push({ id: "appeal", letter: null, priority: 1, title: t.appeal_t, why: t.appeal_why, action: t.appeal_act, deadline: null, sources: [SOURCES.appeal] });
+    // the 180 days run from the day the denial notice was received; blank until the patient enters that date
+    const dn = a.denialDate && isIsoDate(a.denialDate) && a.denialDate <= today ? a.denialDate : null;
+    out.push({
+      id: "appeal", letter: "appeal", priority: 1, title: t.appeal_t, why: t.appeal_why + t.appeal_other, action: t.appeal_act,
+      deadline: dn ? addDays(dn, 180) : null, deadlineLabel: t.appeal_dl, sources: [SOURCES.appeal, SOURCES.external],
+    });
   }
 
   if (a.collections) {
@@ -334,8 +358,17 @@ export function rightsFor(a, today = new Date().toISOString().slice(0, 10), lang
     });
   }
 
-  if (a.insured && !a.denied && a.surprise === "no") {
-    out.push({ id: "eob", letter: null, priority: 3, title: t.eob_t, why: t.eob_why, action: t.eob_act, deadline: null, sources: [lang === "es" ? SOURCES.eob_es : SOURCES.eob] });
+  if (a.insured) {
+    // every insured path starts from the EOB. When the patient types what the EOB says they owe, compare it with the bill.
+    const owe = Number(a.eobOwe) > 0 ? Number(a.eobOwe) : 0, bill = Number(a.amount) > 0 ? Number(a.amount) : 0;
+    const eobSrc = lang === "es" ? [SOURCES.eob_es, SOURCES.eobsample_es] : [SOURCES.eob, SOURCES.eobsample];
+    if (owe && bill && bill - owe >= 1) {
+      out.push({ id: "eob", letter: "eob", priority: 0, title: t.eob_more_t(Math.round(bill - owe).toLocaleString()), why: t.eob_more_why, action: t.eob_more_act, deadline: null, sources: eobSrc });
+    } else if (owe && bill) {
+      out.push({ id: "eob", letter: null, priority: 3, title: t.eob_ok_t, why: t.eob_ok_why, action: t.eob_ok_act, deadline: null, sources: eobSrc });
+    } else {
+      out.push({ id: "eob", letter: null, priority: 3, title: t.eob_t, why: t.eob_why, action: t.eob_act, deadline: null, sources: eobSrc });
+    }
   }
 
   for (const r of out) r.daysLeft = r.deadline ? daysLeft(r.deadline, today) : null;
@@ -408,6 +441,12 @@ export const FAQ = {
     { id: "collections", src: ["fdcpa"],
       q: "A debt collector is contacting me about a medical bill. What do I do?",
       a: "A debt collector has to send you a validation notice. If you dispute in writing within the 30 days it gives, counted from the collector's first notice and not from the hospital's bill, collection has to stop until they verify the debt. Send the dispute letter to the collector, not the hospital, and pay nothing on the debt until it is verified." },
+    { id: "eob", src: ["eob", "eobsample"],
+      q: "What is an Explanation of Benefits (EOB), and do I owe it?",
+      a: "An EOB is not a bill. It is a statement from your health plan that shows what the provider charged, the allowed amount (the most your plan counts for that service), what the plan paid, and what you owe. You owe only the amount marked as yours, such as your deductible, copay or coinsurance. A provider in your plan's network may not bill you the difference between its charge and the allowed amount for covered services. Compare the provider's bill with your EOB. If the bill is higher, call the billing office and ask for a corrected bill. The tool above compares the two for you." },
+    { id: "denial", src: ["appeal", "external"],
+      q: "My insurance denied my claim. How do I appeal?",
+      a: "Ask your plan to look again. This is called an internal appeal, and you have 180 days from the day you got the denial notice. Write to your plan with your name, claim number and member ID, and add any support, such as a letter from your doctor. The plan has 30 days to answer if the care has not happened yet, and 60 days if you already got the care. If the plan still says no, you can ask for an external review within 4 months. An outside reviewer decides, usually within 45 days, and the plan must accept that decision. The plan's final answer must tell you how to ask. Medicare and Medicaid have their own steps. The tool above writes the appeal letter." },
   ],
   es: [
     { id: "dispute", src: ["hipaa", "eob_es"],
@@ -434,6 +473,12 @@ export const FAQ = {
     { id: "collections", src: ["fdcpa"],
       q: "Una agencia de cobro me contactó por una factura médica. ¿Qué hago?",
       a: "Una agencia de cobro debe enviarle un aviso de validación. Si usted disputa por escrito dentro de los 30 días que indica, contados desde el primer aviso de la agencia y no desde la factura del hospital, la cobranza debe detenerse hasta que verifiquen la deuda. Envíe la carta de disputa a la agencia de cobro, no al hospital, y no pague nada de esta deuda hasta que la verifiquen." },
+    { id: "eob", src: ["eob_es", "eobsample_es"],
+      q: "¿Qué es una Explicación de beneficios (EOB) y debo pagarla?",
+      a: "Una EOB no es una factura. Es un estado de cuenta de su plan de salud que muestra lo que cobró el proveedor, el monto permitido (lo máximo que su plan reconoce por ese servicio), lo que pagó el plan y lo que usted debe. Usted solo debe el monto marcado como suyo, como su deducible, copago o coseguro. Un proveedor de la red de su plan no puede cobrarle la diferencia entre su cargo y el monto permitido por servicios cubiertos. Compare la factura del proveedor con su EOB. Si la factura es mayor, llame a la oficina de facturación y pida una factura corregida. La herramienta de arriba compara las dos por usted." },
+    { id: "denial", src: ["appeal", "external"],
+      q: "Mi seguro negó mi reclamación. ¿Cómo apelo?",
+      a: "Pida a su plan que la revise otra vez. Esto se llama apelación interna, y tiene 180 días desde el día en que recibió el aviso de negación. Escriba a su plan con su nombre, número de reclamación y número de miembro, y agregue apoyo, como una carta de su médico. El plan tiene 30 días para responder si la atención todavía no ocurrió, y 60 días si ya la recibió. Si el plan sigue diciendo que no, puede pedir una revisión externa dentro de 4 meses. Un revisor independiente decide, por lo general en 45 días, y el plan debe aceptar esa decisión. La respuesta final del plan debe explicarle cómo pedirla. Medicare y Medicaid tienen sus propios pasos. La herramienta de arriba escribe la carta de apelación." },
   ],
 };
 

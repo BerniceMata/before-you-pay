@@ -158,11 +158,11 @@ test("PROD-02: insured, no denial, not a surprise bill gets the EOB card with it
   assert.equal(rightsFor({ ...a, setting: "doctor" }, "2026-10-13").length, 2);
 });
 
-test("PROD-02: the EOB card does not appear for denial, surprise-bill or uninsured paths", () => {
-  const ids = (o) => rightsFor({ ...base, gfe: false, ...o }, "2026-10-13").map((x) => x.id);
-  assert.ok(!ids({ insured: true, surprise: "no", denied: true }).includes("eob"));
-  assert.ok(!ids({ insured: true, surprise: "yes" }).includes("eob"));
-  assert.ok(!ids({ insured: true, surprise: "unsure" }).includes("eob"));
+test("PROD-02 (changed 2026-10-14): the EOB card shows on every insured path, because every insured path starts from the EOB, and never when uninsured", () => {
+  const ids = (o) => rightsFor({ ...base, gfe: false, ...o }, "2026-10-14").map((x) => x.id);
+  assert.ok(ids({ insured: true, surprise: "no", denied: true }).includes("eob"));
+  assert.ok(ids({ insured: true, surprise: "yes" }).includes("eob"));
+  assert.ok(ids({ insured: true, surprise: "unsure" }).includes("eob"));
   assert.ok(!ids({ insured: false }).includes("eob"));
 });
 

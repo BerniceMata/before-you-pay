@@ -168,6 +168,22 @@
             "@type": "Answer",
             "text": "A debt collector has to send you a validation notice. If you dispute in writing within the 30 days it gives, counted from the collector's first notice and not from the hospital's bill, collection has to stop until they verify the debt. Send the dispute letter to the collector, not the hospital, and pay nothing on the debt until it is verified."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an Explanation of Benefits (EOB), and do I owe it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An EOB is not a bill. It is a statement from your health plan that shows what the provider charged, the allowed amount (the most your plan counts for that service), what the plan paid, and what you owe. You owe only the amount marked as yours, such as your deductible, copay or coinsurance. A provider in your plan's network may not bill you the difference between its charge and the allowed amount for covered services. Compare the provider's bill with your EOB. If the bill is higher, call the billing office and ask for a corrected bill. The tool above compares the two for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My insurance denied my claim. How do I appeal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask your plan to look again. This is called an internal appeal, and you have 180 days from the day you got the denial notice. Write to your plan with your name, claim number and member ID, and add any support, such as a letter from your doctor. The plan has 30 days to answer if the care has not happened yet, and 60 days if you already got the care. If the plan still says no, you can ask for an external review within 4 months. An outside reviewer decides, usually within 45 days, and the plan must accept that decision. The plan's final answer must tell you how to ask. Medicare and Medicaid have their own steps. The tool above writes the appeal letter."
+          }
         }
       ]
     }
@@ -311,7 +327,9 @@
         <label style="margin-top:.5rem;font-weight:400" data-show="gfe">Estimate amount from this provider ($)<input id="gfeAmount" type="number" min="0" step="1" placeholder="0"></label>
         <div data-show="gfe" style="margin-top:.6rem"><span class="ql" style="font-weight:600">Did you get the estimate at least 3 business days before the care?</span><div class="seg" data-k="gfeEarly"><button type="button" data-v="true">Yes</button><button type="button" data-v="false">No, or not sure</button></div><div class="hint">The dispute compares one provider's bill with that same provider's estimate.</div></div></div>
       <div class="q" data-show="insured" role="group" aria-labelledby="ql-surprise"><span class="ql" id="ql-surprise">Was it an emergency, or an out-of-network doctor at an in-network hospital?</span><div class="seg" data-k="surprise"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button><button type="button" data-v="unsure">Not sure</button></div></div>
-      <div class="q" data-show="insured" role="group" aria-labelledby="ql-denied"><span class="ql" id="ql-denied">Did your insurance deny the claim?</span><div class="seg" data-k="denied"><button type="button" data-v="true">Yes</button><button type="button" data-v="false">No</button></div></div>
+      <div class="q" data-show="insured" role="group" aria-labelledby="ql-denied"><span class="ql" id="ql-denied">Did your insurance deny the claim?</span><div class="seg" data-k="denied"><button type="button" data-v="true">Yes</button><button type="button" data-v="false">No</button></div>
+        <div class="sub2" data-show="denied"><label>Date you got the denial notice<input id="denialDate" type="date"></label><div class="hint">The 180 days to appeal count from the day you got the notice.</div><div class="hint warn" id="denialMsg" aria-live="polite"></div></div></div>
+      <div class="q" data-show="insured" role="group" aria-labelledby="ql-eob"><label><span id="ql-eob">Amount your EOB says you owe ($)</span><input id="eobOwe" type="number" min="0" step="0.01" placeholder="0"></label><div class="hint">Optional. On the EOB, look for the column called What You Owe.</div></div>
       <div class="q" data-show="hospital" role="group" aria-labelledby="ql-hospital"><label><span id="ql-hospital">Hospital name</span><input id="hospital" type="text" list="hospList" autocomplete="off" placeholder="Start typing, pick from the list"><datalist id="hospList"></datalist></label><ul class="hosp-results" id="hospResults" aria-label="Matching hospitals"></ul><div class="hint" id="hospHint">We look it up in the CMS hospital list for your state (loaded on this page, nothing is sent).</div></div>
       <div class="q" data-show="hospital" role="group" aria-labelledby="ql-nonprofit"><span class="ql" id="ql-nonprofit">Is the hospital a nonprofit?</span><div class="seg" data-k="nonprofit"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No, for-profit</button><button type="button" data-v="government">Public / government</button><button type="button" data-v="unsure">Not sure</button></div><div class="hint">Picking the hospital above answers this for you. Otherwise, most US hospitals are nonprofits.</div></div>
       <div class="q" role="group" aria-labelledby="ql-itemized"><span class="ql" id="ql-itemized">Do you have the itemized bill (every line and code)?</span><div class="hint">An itemized bill lists every service, its billing code and its charge, not just one total.</div><div class="seg" data-k="itemized"><button type="button" data-v="true">Yes</button><button type="button" data-v="false">No, just a total</button></div></div>
@@ -359,6 +377,8 @@
 <h3 id="faq-gfe">How do I dispute a bill that is higher than my Good Faith Estimate?</h3><p>You can use the federal dispute process if three things are true. You had no insurance, or you paid yourself. You got a written estimate at least 3 business days before care. And one provider's bill is at least $400 more than that same provider's estimate. It costs $25. If you win, the $25 comes off your bill. File in the CMS dispute portal within 120 days of the bill date, and tell the provider in writing that you are disputing. While you dispute, the provider may not send the bill to collections, threaten to, charge late fees, or punish you for disputing.</p><p class="src">Source: <a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/dispute-bill" target="_blank" rel="noopener" lang="en">CMS: dispute a bill that is $400 or more over your Good Faith Estimate</a>; <a href="https://nsa-idr.cms.gov/billdisputes/s/" target="_blank" rel="noopener" lang="en">CMS patient-provider dispute portal</a></p>
 <h3 id="faq-surprise">What is a surprise medical bill, and what protects me?</h3><p>With insurance, the No Surprises Act protects you from balance bills for emergency care, for out-of-network doctors at an in-network hospital, and for air ambulances. You should owe only your normal in-network cost-sharing. Compare the bill to your Explanation of Benefits. If they are billing you above your in-network cost-sharing, send the letter and file a complaint with CMS or call 1-800-985-3059.</p><p class="src">Source: <a href="https://www.cms.gov/medical-bill-rights" target="_blank" rel="noopener" lang="en">CMS: medical bill rights (help line 1-800-985-3059)</a></p>
 <h3 id="faq-collections">A debt collector is contacting me about a medical bill. What do I do?</h3><p>A debt collector has to send you a validation notice. If you dispute in writing within the 30 days it gives, counted from the collector's first notice and not from the hospital's bill, collection has to stop until they verify the debt. Send the dispute letter to the collector, not the hospital, and pay nothing on the debt until it is verified.</p><p class="src">Source: <a href="https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-debt-en-1695/" target="_blank" rel="noopener" lang="en">CFPB: how to dispute a debt with a debt collector</a></p>
+<h3 id="faq-eob">What is an Explanation of Benefits (EOB), and do I owe it?</h3><p>An EOB is not a bill. It is a statement from your health plan that shows what the provider charged, the allowed amount (the most your plan counts for that service), what the plan paid, and what you owe. You owe only the amount marked as yours, such as your deductible, copay or coinsurance. A provider in your plan's network may not bill you the difference between its charge and the allowed amount for covered services. Compare the provider's bill with your EOB. If the bill is higher, call the billing office and ask for a corrected bill. The tool above compares the two for you.</p><p class="src">Source: <a href="https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms" target="_blank" rel="noopener" lang="en">CMS: health insurance terms, Explanation of Benefits (EOB) and balance billing</a>; <a href="https://www.cms.gov/files/document/11819-sample-explanation-benefits-508.pdf" target="_blank" rel="noopener" lang="en">CMS: Reading your Explanation of Benefits, with a sample EOB (May 2022)</a></p>
+<h3 id="faq-denial">My insurance denied my claim. How do I appeal?</h3><p>Ask your plan to look again. This is called an internal appeal, and you have 180 days from the day you got the denial notice. Write to your plan with your name, claim number and member ID, and add any support, such as a letter from your doctor. The plan has 30 days to answer if the care has not happened yet, and 60 days if you already got the care. If the plan still says no, you can ask for an external review within 4 months. An outside reviewer decides, usually within 45 days, and the plan must accept that decision. The plan's final answer must tell you how to ask. Medicare and Medicaid have their own steps. The tool above writes the appeal letter.</p><p class="src">Source: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/" target="_blank" rel="noopener" lang="en">HealthCare.gov: appealing a health plan decision</a>; <a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener" lang="en">HealthCare.gov: external review of a health plan decision</a></p>
 <p class="fine">What do hospitals near you charge? See what DFW hospitals post as the cash price for common services. <a href="https://mitchloveswords.com/prices">DFW hospital cash prices</a></p>
 <p class="fine">Self-help information, not legal advice. Rules last checked 2026-10-14.</p>
 </section>
@@ -427,6 +447,10 @@ const T = {
   "Report a wrong rule:": "Reportar una regla incorrecta:",
   "Built by Mitchell Nicholas.": "Creado por Mitchell Nicholas.",
   "Copy letter": "Copiar carta", "Download .txt": "Descargar .txt", "Print": "Imprimir", "Close": "Cerrar",
+  "Date you got the denial notice": "Fecha en que recibió el aviso de negación",
+  "The 180 days to appeal count from the day you got the notice.": "Los 180 días para apelar se cuentan desde el día en que recibió el aviso.",
+  "Amount your EOB says you owe ($)": "Monto que su EOB dice que usted debe ($)",
+  "Optional. On the EOB, look for the column called What You Owe.": "Opcional. En la EOB, busque la columna que dice What You Owe (lo que usted debe).",
 };
 const UI = {
   en: { h1a: "Before you pay that", h1b: "medical bill", apply: (n) => `${n} right${n === 1 ? " applies" : "s apply"}`, write: "Write the letter", source: "Source:",
@@ -436,13 +460,15 @@ const UI = {
     matched: (h, c, k, p) => `${h}, ${c}: listed as <b>${k}</b> in the <a href="https://data.cms.gov/provider-data/dataset/xubh-q36u" target="_blank" rel="noopener">CMS hospital list</a>. Billing office: ${p}.`,
     kinds: { nonprofit: "nonprofit", "for-profit": "for-profit", government: "government" },
     fields: { name: "Your full name", address: "Your mailing address", provider: "Hospital or provider", providerAddress: "Billing address (from the bill)", account: "Account number", serviceDate: "Date(s) of service", patient: "Patient name (if not you)",
-      collector: "Collection agency name", collectorAddress: "Collection agency address", collectorNotice: "Date of the collector's first notice" },
+      collector: "Collection agency name", collectorAddress: "Collection agency address", collectorNotice: "Date of the collector's first notice",
+      plan: "Health plan name", planAddress: "Appeals address (from the denial notice)", memberId: "Member ID", claimNumber: "Claim number", denialDate: "Date you got the denial notice", denialReason: "Reason the notice gives for the denial" },
     stays: "Stays on this device. Send it by certified mail or the provider's portal, and keep a copy.", copied: "Copied.", selected: "Selected: press Ctrl+C.",
     seeThem: (n) => `${n} right${n === 1 ? " applies, see it" : "s apply, see them"}`,
     emptyPrompt: "Enter the date on the first bill (and the bill amount) to see your rights and deadlines.",
     billFuture: "That date is in the future. Enter the date printed on the first bill.", billBad: "That is not a date we can read. Enter the date printed on the first bill.",
     amountBlank: "No bill amount entered, so we are counting it as $0. The estimate dispute needs the amount.",
     noticeFuture: "That date is in the future. Enter the date on the collector's first notice.", noticeBad: "That is not a date we can read. Enter the date on the collector's first notice.",
+    denialFuture: "That date is in the future. Enter the date on the denial notice.", denialBad: "That is not a date we can read. Enter the date on the denial notice.",
     hospNone: "No match in the CMS list for your state. Answer the question below.",
     creditor: "Original creditor (hospital or provider)",
     rulesChecked: (d) => `Rules last checked ${d}`,
@@ -457,13 +483,15 @@ const UI = {
     matched: (h, c, k, p) => `${h}, ${c}: aparece como <b>${k}</b> en la <a href="https://data.cms.gov/provider-data/dataset/xubh-q36u" target="_blank" rel="noopener">lista de hospitales de CMS</a>. Oficina de facturación: ${p}.`,
     kinds: { nonprofit: "sin fines de lucro", "for-profit": "con fines de lucro", government: "público" },
     fields: { name: "Su nombre completo", address: "Su dirección postal", provider: "Hospital o proveedor", providerAddress: "Dirección de facturación (de la factura)", account: "Número de cuenta", serviceDate: "Fecha(s) de servicio", patient: "Nombre del paciente (si no es usted)",
-      collector: "Nombre de la agencia de cobro", collectorAddress: "Dirección de la agencia de cobro", collectorNotice: "Fecha del primer aviso de la agencia de cobro" },
+      collector: "Nombre de la agencia de cobro", collectorAddress: "Dirección de la agencia de cobro", collectorNotice: "Fecha del primer aviso de la agencia de cobro",
+      plan: "Nombre del plan de salud", planAddress: "Dirección de apelaciones (del aviso de negación)", memberId: "Número de miembro", claimNumber: "Número de reclamación", denialDate: "Fecha en que recibió el aviso de negación", denialReason: "Motivo que da el aviso para la negación" },
     stays: "Se queda en su dispositivo. Envíela por correo certificado o por el portal del proveedor, y guarde una copia.", copied: "Copiado.", selected: "Seleccionado: presione Ctrl+C.",
     seeThem: (n) => `${n} derecho${n === 1 ? " le aplica, véalo" : "s le aplican, véalos"}`,
     emptyPrompt: "Escriba la fecha de la primera factura (y el monto) para ver sus derechos y plazos.",
     billFuture: "Esa fecha está en el futuro. Escriba la fecha impresa en la primera factura.", billBad: "No podemos leer esa fecha. Escriba la fecha impresa en la primera factura.",
     amountBlank: "No escribió el monto de la factura, así que lo contamos como $0. La disputa de la estimación necesita el monto.",
     noticeFuture: "Esa fecha está en el futuro. Escriba la fecha del primer aviso de la agencia de cobro.", noticeBad: "No podemos leer esa fecha. Escriba la fecha del primer aviso de la agencia de cobro.",
+    denialFuture: "Esa fecha está en el futuro. Escriba la fecha del aviso de negación.", denialBad: "No podemos leer esa fecha. Escriba la fecha del aviso de negación.",
     hospNone: "No hay coincidencia en la lista de CMS de su estado. Responda la pregunta de abajo.",
     creditor: "Acreedor original (hospital o proveedor)",
     rulesChecked: (d) => `Reglas revisadas por última vez el ${d}`,
@@ -476,6 +504,8 @@ const UI = {
       gfe: "Esta carta va en inglés. Qué dice: informa que la factura supera en $400 o más su estimación de buena fe, que usted está presentando la disputa federal ante CMS dentro de los 120 días, y que mientras esté pendiente no pueden mandarla a cobranza ni cobrar recargos.",
       nsa: "Esta carta va en inglés. Qué dice: explica que la atención está protegida por la Ley Sin Sorpresas y que usted solo debe su costo compartido dentro de la red; pide una factura corregida.",
       validation: "Esta carta va en inglés y va dirigida a la agencia de cobro, no al hospital. Qué dice: disputa la deuda, pide la verificación (acreedor original, detalle del monto, autorización para cobrar) y exige que detengan el cobro y no la reporten al crédito mientras esté en disputa.",
+      appeal: "Esta carta va en inglés y va dirigida a su plan de salud, no al hospital. Qué dice: presenta una apelación interna de la negación de la reclamación, pide que revisen y reviertan la decisión, anota el motivo que dio el aviso, pide la decisión por escrito (30 días si la atención no ha ocurrido, 60 días si ya la recibió) y pide que le expliquen por escrito cómo pedir una revisión externa si mantienen la negación.",
+      eob: "Esta carta va en inglés. Qué dice: explica que su EOB dice que usted debe un monto menor al de la factura, recuerda que un proveedor de la red de su plan no puede cobrar la diferencia entre su cargo y el monto permitido por servicios cubiertos, y pide una factura corregida o una explicación por escrito.",
       errors: "Esta carta va en inglés. Qué dice: lista cada cargo que usted disputa y por qué, y pide una factura corregida y una explicación de cualquier cargo que mantengan." } },
 };
 const u = () => UI[lang];
@@ -521,7 +551,7 @@ document.querySelectorAll(".seg").forEach((seg) => {
     ev("answered"); render();
   });
 });
-["amount", "billDate", "gfeAmount", "state", "collNotice"].forEach((id) => $(id).addEventListener("input", () => { ev("answered"); if (id === "collNotice") setField("collectorNotice", checkDate($("collNotice").value, todayIso()).value); render(); }));
+["amount", "billDate", "gfeAmount", "state", "collNotice", "denialDate", "eobOwe"].forEach((id) => $(id).addEventListener("input", () => { ev("answered"); if (id === "collNotice") setField("collectorNotice", checkDate($("collNotice").value, todayIso()).value); if (id === "denialDate") setField("denialDate", checkDate($("denialDate").value, todayIso()).value); render(); }));
 $("collName").addEventListener("input", () => setField("collector", $("collName").value));
 $("collAddr").addEventListener("input", () => setField("collectorAddress", $("collAddr").value));
 
@@ -571,7 +601,8 @@ loadHospitals();
 function answers() {
   const today = todayIso(), bill = validateBill({ amount: $("amount").value, billDate: $("billDate").value }, today);
   return { ...A, amount: bill.amount, billDate: bill.billDate, issues: bill.issues, gfeAmount: Number($("gfeAmount").value) || 0, state: $("state").value,
-    collectorNotice: checkDate($("collNotice").value, today).value };
+    collectorNotice: checkDate($("collNotice").value, today).value,
+    denialDate: checkDate($("denialDate").value, today).value, eobOwe: Number($("eobOwe").value) || 0 };
 }
 
 // the "N rights apply, see them" bar: phones only, only while the first card is still below the screen
@@ -596,12 +627,14 @@ function render() {
   document.querySelectorAll("[data-show]").forEach((el) => {
     const k = el.dataset.show;
     el.hidden = (k === "uninsured" && A.insured) || (k === "insured" && !A.insured) || (k === "gfe" && !A.gfe) ||
-      (k === "collections" && !A.collections) || (k === "hospital" && !(A.setting === "hospital" || A.setting === "er"));
+      (k === "collections" && !A.collections) || (k === "denied" && !A.denied) || (k === "hospital" && !(A.setting === "hospital" || A.setting === "er"));
   });
   const today = todayIso(), a = answers();
   const nt = checkDate($("collNotice").value, today);
   $("billMsg").textContent = a.issues.includes("future_date") ? u().billFuture : a.issues.includes("bad_date") ? u().billBad : a.issues.includes("blank_amount") ? u().amountBlank : "";
   $("collMsg").textContent = nt.issue === "future_date" ? u().noticeFuture : nt.issue ? u().noticeBad : "";
+  const dd = checkDate($("denialDate").value, today);
+  $("denialMsg").textContent = dd.issue === "future_date" ? u().denialFuture : dd.issue ? u().denialBad : "";
   if (!a.billDate) {
     $("count").textContent = "";
     $("rights").innerHTML = `<p class="empty">${esc(u().emptyPrompt)}</p>`;
@@ -624,10 +657,11 @@ function render() {
 }
 
 // letter editor
-const F = { name: "", address: "", provider: "", providerAddress: "", account: "", serviceDate: "", patient: "", collector: "", collectorAddress: "", collectorNotice: "" };
-const LETTER_FIELDS = { validation: ["name", "address", "collector", "collectorAddress", "collectorNotice", "provider", "account", "serviceDate", "patient"] };
+const F = { name: "", address: "", provider: "", providerAddress: "", account: "", serviceDate: "", patient: "", collector: "", collectorAddress: "", collectorNotice: "", plan: "", planAddress: "", memberId: "", claimNumber: "", denialDate: "", denialReason: "" };
+const LETTER_FIELDS = { validation: ["name", "address", "collector", "collectorAddress", "collectorNotice", "provider", "account", "serviceDate", "patient"],
+  appeal: ["name", "address", "plan", "planAddress", "memberId", "claimNumber", "denialDate", "denialReason", "provider", "serviceDate", "patient"] };
 const BASE_FIELDS = ["name", "address", "provider", "providerAddress", "account", "serviceDate", "patient"];
-const FORM_INPUT = { collector: "collName", collectorAddress: "collAddr", collectorNotice: "collNotice" };
+const FORM_INPUT = { collector: "collName", collectorAddress: "collAddr", collectorNotice: "collNotice", denialDate: "denialDate" };
 let openId = null, extra = {};
 // one value, two places: the collections block on the form and the letter dialog share the collector's details
 function setField(k, v) {
@@ -638,7 +672,7 @@ function setField(k, v) {
 function showLetter() {
   const a = answers();
   const txt = letter(openId, { ...F, state: a.state, today: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) },
-    { amount: a.amount, gfeAmount: a.gfeAmount, ...extra });
+    { amount: a.amount, gfeAmount: a.gfeAmount, eobOwe: a.eobOwe, ...extra });
   $("letterText").textContent = txt;
   return txt;
 }
@@ -648,17 +682,18 @@ function showNext() {
 }
 function openLetter(id, ex = {}) {
   openId = id; extra = ex;
+  if (id === "appeal") F.denialDate = checkDate($("denialDate").value, todayIso()).value || F.denialDate;
   if (id === "validation") {
     // start from what was typed on the form
     F.collector = $("collName").value || F.collector; F.collectorAddress = $("collAddr").value || F.collectorAddress;
     F.collectorNotice = checkDate($("collNotice").value, todayIso()).value || F.collectorNotice;
   }
   $("fields").innerHTML = `<div class="tag">${esc(LETTER_NAMES[id])}</div>` + (LETTER_FIELDS[id] || BASE_FIELDS).map((k) =>
-    `<label>${esc(k === "provider" && id === "validation" ? u().creditor : u().fields[k])}<input type="${k === "collectorNotice" ? "date" : "text"}" data-f="${k}" value="${esc(F[k])}"></label>`).join("") +
+    `<label>${esc(k === "provider" && id === "validation" ? u().creditor : u().fields[k])}<input type="${k === "collectorNotice" || k === "denialDate" ? "date" : "text"}" data-f="${k}" value="${esc(F[k])}"></label>`).join("") +
     `<p class="hint">${esc(u().stays)}</p>`;
   $("fields").querySelectorAll("input").forEach((i) => i.addEventListener("input", () => {
     F[i.dataset.f] = i.value; showLetter();
-    const fi = FORM_INPUT[i.dataset.f]; if (fi && $(fi).value !== i.value) { $(fi).value = i.value; if (fi === "collNotice") render(); }
+    const fi = FORM_INPUT[i.dataset.f]; if (fi && $(fi).value !== i.value) { $(fi).value = i.value; if (fi === "collNotice" || fi === "denialDate") render(); }
   }));
   const note = u().esnote && u().esnote[id]; $("esnote").hidden = !note; $("esnote").textContent = note || "";
   $("next").hidden = true;
