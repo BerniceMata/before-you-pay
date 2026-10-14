@@ -64,7 +64,7 @@ for (const lang of ["en", "es"]) {
     assert.deepEqual(page.about.map((a) => a.name), ["Medical billing", "Patient rights"]);
     assert.equal(page.author.name, "Mitchell Nicholas");
     assert.equal(page.author["@type"], "Person");
-    assert.match(page.author.description, /2021/);
+    assert.equal(page.author.description, undefined, "no medical assistant description (Mitchell 2026-10-14)");
     assert.match(page.author.description, /2025/);
     assert.equal(g.BreadcrumbList.itemListElement[0].position, 1);
     assert.equal(g.BreadcrumbList.itemListElement.at(-1).position, g.BreadcrumbList.itemListElement.length);
@@ -171,8 +171,8 @@ test("the language switch can go back to English on the Spanish page (every Span
 test("the English and Spanish pages link to each other in the body, and the byline matches the schema", () => {
   assert.ok(en.includes('<a href="/bill/es/" hreflang="es" lang="es">'));
   assert.ok(es.includes('<a href="/bill" hreflang="en" lang="en">'));
-  assert.ok(en.includes("Built by Mitchell Nicholas, a former medical assistant (2021 to 2025)."));
-  assert.ok(es.includes("Creado por Mitchell Nicholas, ex asistente médico (2021 a 2025)."));
+  assert.ok(en.includes("Built by Mitchell Nicholas.")); assert.ok(!/medical assistant/i.test(en), "no medical assistant byline (Mitchell 2026-10-14)");
+  assert.ok(es.includes("Creado por Mitchell Nicholas.")); assert.ok(!/asistente médico/i.test(es));
 });
 
 test("og-bill.png is a 1200x630 PNG", () => {

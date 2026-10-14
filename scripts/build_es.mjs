@@ -26,7 +26,6 @@ export const SEO = {
     ogDescription: "See which patient billing rights apply to you, your deadlines, and get the letter. Free, private, 60 seconds.",
     ogAlt: "Before you pay a medical bill, check your rights. mitchloveswords.com/bill",
     locale: "en_US", webpageName: "Before You Pay: medical bill rights checker",
-    authorDescription: "former medical assistant (2021 to 2025)",
     crumbs: ["Mitchell Nicholas", "Before You Pay"],
     altLink: { href: "/bill/es/", hreflang: "es", text: "Versión en español" },
   },
@@ -38,7 +37,6 @@ export const SEO = {
     ogDescription: "Vea qué derechos de facturación le aplican, sus plazos, y obtenga la carta. Gratis, privado, 60 segundos.",
     ogAlt: "Before you pay a medical bill, check your rights. mitchloveswords.com/bill",
     locale: "es_US", webpageName: "Before You Pay: derechos sobre facturas médicas",
-    authorDescription: "ex asistente médico (2021 a 2025)",
     crumbs: ["Mitchell Nicholas", "Before You Pay", "Español"],
     altLink: { href: "/bill", hreflang: "en", text: "English version" },
   },
@@ -51,7 +49,7 @@ const ld = (o) => JSON.stringify(o, null, 2).replace(/</g, "\\u003c");
 /** One JSON-LD graph per page. No review, rating or "medically reviewed" markup: none of that is true. */
 export function jsonLd(lang) {
   const s = SEO[lang];
-  const person = { "@type": "Person", name: "Mitchell Nicholas", description: s.authorDescription };
+  const person = { "@type": "Person", name: "Mitchell Nicholas" };
   const crumbUrls = [`${SITE}/`, `${SITE}/bill`, `${SITE}/bill/es/`];
   return {
     "@context": "https://schema.org",
