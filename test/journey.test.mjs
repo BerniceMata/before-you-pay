@@ -26,8 +26,23 @@ test("EOB source points at the CMS page on reading an EOB (the old HealthCare.go
     assert.match(SOURCES[k].url, /cms\.gov\/initiatives\/your-patient-rights\/medical-bill-rights\/get-help\/medical-bill-guides-resources\/how-read-health-insurance-explanation-benefits$/);
     assert.ok(!SOURCES[k].url.includes("healthcare.gov/glossary/explanation-of-benefits"));
   }
-  for (const k of ["rights_es", "eob_es", "eobsample_es"]) assert.equal(SOURCES[k].es, true, k + " has a Spanish label");
-  for (const k of ["eob", "eobsample", "rights"]) assert.ok(!SOURCES[k].es, k);
+  for (const k of ["rights_es", "eob_es", "eobsample_es", "eobterms_es"]) assert.equal(SOURCES[k].es, true, k + " has a Spanish label");
+  for (const k of ["eob", "eobsample", "eobterms", "rights"]) assert.ok(!SOURCES[k].es, k);
+});
+
+test("balance-billing claims keep a citation that says it: the CMS terms page stays on the EOB cards and the EOB FAQ answer, next to the how-to-read page (2026-10-19)", () => {
+  const terms = "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms";
+  assert.equal(SOURCES.eobterms.url, terms);
+  assert.equal(SOURCES.eobterms_es.url, terms);
+  for (const lang of ["en", "es"]) {
+    for (const o of [{}, { eobOwe: 250 }]) {
+      const c = card({ ...eobBase, ...o }, "eob", lang);
+      const urls = c.sources.map((s) => s.url);
+      assert.ok(urls.includes(terms), lang + " eob card cites the terms page");
+      assert.ok(urls.some((u) => u.includes("how-read-health-insurance-explanation-benefits")), lang + " eob card cites the how-to-read page");
+    }
+    assert.ok(FAQ[lang].find((f) => f.id === "eob").src.some((k) => SOURCES[k].url === terms), lang + " FAQ eob");
+  }
 });
 
 test("rules-checked date was bumped after the 2026-10-19 re-verification", () => {

@@ -36,6 +36,8 @@ export const SOURCES = {
   md: { label: "Maryland Health-General 19-214.1: free and reduced-cost care", url: "https://mgaleg.maryland.gov/2026RS/Statute_Web/ghg/19-214.1.pdf" },
   eob: { label: "CMS: how to read a health insurance explanation of benefits (EOB)", url: "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/medical-bill-guides-resources/how-read-health-insurance-explanation-benefits" },
   eob_es: { es: true, label: "CMS: cómo leer una explicación de beneficios (EOB), página en inglés", url: "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/medical-bill-guides-resources/how-read-health-insurance-explanation-benefits" },
+  eobterms: { label: "CMS: health insurance terms, Explanation of Benefits (EOB) and balance billing", url: "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms" },
+  eobterms_es: { es: true, label: "CMS: términos del seguro médico, Explicación de beneficios (EOB) y facturación del saldo (página en inglés)", url: "https://www.cms.gov/medical-bill-rights/help/guides/health-insurance-terms" },
   external: { label: "HealthCare.gov: external review of a health plan decision", url: "https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" },
   eobsample: { label: "CMS: Reading your Explanation of Benefits, with a sample EOB (May 2022)", url: "https://www.cms.gov/files/document/11819-sample-explanation-benefits-508.pdf" },
   eobsample_es: { es: true, label: "CMS: cómo leer su Explicación de beneficios, con un ejemplo (página en inglés, mayo de 2022)", url: "https://www.cms.gov/files/document/11819-sample-explanation-benefits-508.pdf" },
@@ -494,7 +496,7 @@ export function rightsFor(a, today = new Date().toISOString().slice(0, 10), lang
   if (insured) {
     // every insured path starts from the EOB. When the patient types what the EOB says they owe, compare it with the bill.
     const owe = Number(a.eobOwe) > 0 ? Number(a.eobOwe) : 0, bill = Number(a.amount) > 0 ? Number(a.amount) : 0;
-    const eobSrc = lang === "es" ? [SOURCES.eob_es, SOURCES.eobsample_es] : [SOURCES.eob, SOURCES.eobsample];
+    const eobSrc = lang === "es" ? [SOURCES.eob_es, SOURCES.eobterms_es, SOURCES.eobsample_es] : [SOURCES.eob, SOURCES.eobterms, SOURCES.eobsample];
     if (owe && bill && bill - owe >= 1) {
       out.push({ id: "eob", letter: "eob", priority: 0, title: t.eob_more_t(Math.round(bill - owe).toLocaleString()), why: t.eob_more_why, action: t.eob_more_act, deadline: null, sources: eobSrc });
     } else if (owe && bill) {
@@ -577,7 +579,7 @@ export const FAQ = {
     { id: "collections", src: ["fdcpa", "regf34", "regf38"],
       q: "A debt collector is contacting me about a medical bill. What do I do?",
       a: "A debt collector has to send you a validation notice. If you dispute in writing within the window the notice gives, collection has to stop until they verify the debt. That window ends 30 days after you receive the notice, not 30 days after the hospital's bill, and the notice prints the last day to dispute as a date. Send the dispute letter to the collector, not the hospital, and pay nothing on the debt until it is verified." },
-    { id: "eob", src: ["eob", "eobsample"],
+    { id: "eob", src: ["eob", "eobterms", "eobsample"],
       q: "What is an Explanation of Benefits (EOB), and do I owe it?",
       a: "An EOB is not a bill. It is a statement from your health plan that shows what the provider charged, the allowed amount (the most your plan counts for that service), what the plan paid, and what you owe. You owe only the amount marked as yours, such as your deductible, copay or coinsurance. A provider in your plan's network may not bill you the difference between its charge and the allowed amount for covered services. Compare the provider's bill with your EOB. If the bill is higher, call the billing office and ask for a corrected bill. The tool above compares the two for you." },
     { id: "denial", src: ["appeal", "external"],
@@ -612,7 +614,7 @@ export const FAQ = {
     { id: "collections", src: ["fdcpa", "regf34", "regf38"],
       q: "Una agencia de cobro me contactó por una factura médica. ¿Qué hago?",
       a: "Una agencia de cobro debe enviarle un aviso de validación. Si usted disputa por escrito dentro del plazo que indica, la cobranza debe detenerse hasta que verifiquen la deuda. Ese plazo termina 30 días después de que usted recibe el aviso, no 30 días después de la factura del hospital, y el aviso imprime el último día para disputar como una fecha. Envíe la carta de disputa a la agencia de cobro, no al hospital, y no pague nada de esta deuda hasta que la verifiquen." },
-    { id: "eob", src: ["eob_es", "eobsample_es"],
+    { id: "eob", src: ["eob_es", "eobterms_es", "eobsample_es"],
       q: "¿Qué es una Explicación de beneficios (EOB) y debo pagarla?",
       a: "Una EOB no es una factura. Es un estado de cuenta de su plan de salud que muestra lo que cobró el proveedor, el monto permitido (lo máximo que su plan reconoce por ese servicio), lo que pagó el plan y lo que usted debe. Usted solo debe el monto marcado como suyo, como su deducible, copago o coseguro. Un proveedor de la red de su plan no puede cobrarle la diferencia entre su cargo y el monto permitido por servicios cubiertos. Compare la factura del proveedor con su EOB. Si la factura es mayor, llame a la oficina de facturación y pida una factura corregida. La herramienta de arriba compara las dos por usted." },
     { id: "denial", src: ["appeal", "external"],
