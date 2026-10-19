@@ -14,7 +14,7 @@ import { FAQ, faqHtml } from "../web/rules.js";
 
 export const SITE = "https://mitchloveswords.com";
 export const BASE = "/bill/";                       // where web/ is served on the live site
-export const MODIFIED = "2026-10-14";                // schema dateModified: bump when the page or rules change
+export const MODIFIED = "2026-10-19";                // schema dateModified: bump when the page or rules change
 export const OG_IMAGE = `${SITE}${BASE}og-bill.png`;
 
 export const SEO = {

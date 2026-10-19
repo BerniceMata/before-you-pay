@@ -91,8 +91,8 @@ for (const lang of ["en", "es"]) {
   });
 }
 
-test("FAQ: 6 to 10 items, English and Spanish match one to one, every source exists", () => {
-  assert.ok(FAQ.en.length >= 6 && FAQ.en.length <= 10, "count " + FAQ.en.length);
+test("FAQ: 6 to 11 items, English and Spanish match one to one, every source exists", () => {
+  assert.ok(FAQ.en.length >= 6 && FAQ.en.length <= 11, "count " + FAQ.en.length);
   assert.deepEqual(FAQ.es.map((f) => f.id), FAQ.en.map((f) => f.id));
   assert.deepEqual(Object.keys(FAQ_TEXT.es), Object.keys(FAQ_TEXT.en));
   for (let i = 0; i < FAQ.en.length; i++) {
@@ -112,7 +112,8 @@ test("FAQ answers keep the numbers the rules engine uses, in both languages", ()
     assert.ok(body(l, "collections").includes("30"), l + " collections");
     assert.ok(body(l, "itemized").includes("30"), l + " itemized");
     assert.ok(body(l, "assist").includes("240"), l + " window");
-    assert.ok(body(l, "texas-itemized").includes("185.002") && body(l, "texas-itemized").includes("SB 490"), l + " texas");
+    assert.ok(body(l, "texas-itemized").includes("185") && body(l, "texas-itemized").includes("SB 490") && body(l, "texas-itemized").includes("HB 216"), l + " texas");
+    assert.ok(body(l, "texas-collector").includes("392.202") && body(l, "texas-collector").includes("30"), l + " texas collector");
     assert.ok(body(l, "surprise").includes("1-800-985-3059"), l + " help line");
     for (const f of FAQ[l]) assert.ok(!/guarantee|garantiza|you will win|ganará|medically reviewed/i.test(f.a), f.id + " promises an outcome");
   }

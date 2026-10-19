@@ -21,15 +21,17 @@ test("credit-report wording: bureau policy, not law; paid and under $500 left of
   }
 });
 
-test("EOB source points at the CMS terms page (the old HealthCare.gov glossary URL is a 404)", () => {
+test("EOB source points at the CMS page on reading an EOB (the old HealthCare.gov glossary URL is a 404); the Spanish labels are flagged as Spanish", () => {
   for (const k of ["eob", "eob_es"]) {
-    assert.match(SOURCES[k].url, /cms\.gov\/medical-bill-rights\/help\/guides\/health-insurance-terms/);
+    assert.match(SOURCES[k].url, /cms\.gov\/initiatives\/your-patient-rights\/medical-bill-rights\/get-help\/medical-bill-guides-resources\/how-read-health-insurance-explanation-benefits$/);
     assert.ok(!SOURCES[k].url.includes("healthcare.gov/glossary/explanation-of-benefits"));
   }
+  for (const k of ["rights_es", "eob_es", "eobsample_es"]) assert.equal(SOURCES[k].es, true, k + " has a Spanish label");
+  for (const k of ["eob", "eobsample", "rights"]) assert.ok(!SOURCES[k].es, k);
 });
 
-test("rules-checked date was bumped after the 2026-10-14 re-verification", () => {
-  assert.equal(RULES_CHECKED, "2026-10-14");
+test("rules-checked date was bumped after the 2026-10-19 re-verification", () => {
+  assert.equal(RULES_CHECKED, "2026-10-19");
 });
 
 // ---- insurance denial appeal -------------------------------------------------------------------------------------------
@@ -106,7 +108,7 @@ test("EOB card: bill higher than the EOB amount flags the gap, offers the correc
   assert.match(c.why, /out of your plan's network/);
   assert.match(c.action, /No Surprises Act/);
   const urls = c.sources.map((s) => s.url);
-  assert.ok(urls.some((u) => u.includes("health-insurance-terms")));
+  assert.ok(urls.some((u) => u.includes("how-read-health-insurance-explanation-benefits")));
   assert.ok(urls.some((u) => u.includes("11819-sample-explanation-benefits")));
   assert.equal(c.priority, 0);
 });

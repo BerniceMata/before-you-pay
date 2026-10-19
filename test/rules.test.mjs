@@ -51,12 +51,16 @@ test("line checker catches an exact duplicate and a quantity > 1", () => {
 test("letters leave visible blanks instead of inventing details", () => {
   const t = letter("itemized", { state: "TX" });
   assert.match(t, /\[Account number\]/);
-  assert.match(t, /Texas law/);
+  assert.match(t, /Texas Health and Safety Code 185\.002/);
 });
 
-test("public hospital gets its own charity-care card, not the 501(r) one", () => {
+test("public hospital gets its own card with no 240-day countdown, and is not told the IRS rules do not apply (changed 2026-10-19)", () => {
   const r = rightsFor({ ...base, nonprofit: "government" }).find((x) => x.id === "fap");
-  assert.match(r.title, /own charity care/);
+  assert.match(r.title, /Ask whether 501\(r\) applies/);
+  assert.match(r.why, /may or may not be one/);
+  assert.match(r.why, /recognized \(or seeking to be recognized\)/);
+  assert.ok(!/do not apply|don't apply/.test(r.why));
+  assert.ok(r.sources.some((s) => s.url.includes("1.501(r)-1")));
   assert.equal(r.deadline, null);
 });
 
@@ -90,9 +94,10 @@ test("estimate received late keeps the dispute card but says the process may not
   assert.match(r.why, /may not be open/);
 });
 
-test("Texas itemized right now cites the statute", () => {
+test("Texas itemized right now cites chapter 185 on the statutes site (changed 2026-10-19: no longer the 185.002 mirror)", () => {
   const tx = rightsFor(base).find((x) => x.id === "itemized");
-  assert.ok(tx.sources.some((s) => s.url.includes("185.002")));
+  assert.ok(tx.sources.some((s) => s.url === "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.185.htm"));
+  assert.ok(!tx.sources.some((s) => s.url.includes("texas.public.law")));
 });
 
 test("Spanish strings exist for every English key and the cards come back in Spanish", async () => {
